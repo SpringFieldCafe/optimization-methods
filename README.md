@@ -52,6 +52,12 @@ python src/run_studies.py
 
 实验三使用 Python 3.10+、NumPy、SciPy 的 HiGHS 求解器和 Matplotlib，依赖见 `exp03/requirements.txt`。本机在 `pg` 环境用 Python 3.10.20 运行。实验使用固定的资源表、利润向量和容量增量，无随机输入。题目中的 `code/` 对应本仓库的 `src/`。
 
+```bash
+cd exp03
+conda run --no-capture-output -n pg python -X utf8 -B src/check_progress.py --labs 03
+conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
+```
+
 
 ## 许可证
 
