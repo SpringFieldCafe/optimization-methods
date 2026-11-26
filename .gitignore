@@ -29,9 +29,23 @@ Desktop.ini
 /exp*/doc/
 /exp*/report/
 /exp*/.local/
+/exp*/submission/
 *.docx
 *.doc
 *.pdf
 
 # 本地代理工作规范
 /AGENTS.md
+/AGENTS.md.backup.*
+
+# Local agent configuration
+/.mcp.json
+/.mcp.json.backup.*
+.codex/config.toml
+.codex/config.toml.backup.*
+
+# Local AOCI index and runtime
+/aoci.txt
+/aoci.code.txt
+/aoci.meta.txt
+/.aoci/
