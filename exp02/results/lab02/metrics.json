@@ -1,0 +1,72 @@
+{
+  "experiment": "lab02",
+  "seed": 20261002,
+  "samples": 120,
+  "features": 6,
+  "iterations": 160,
+  "noise_std": 0.15,
+  "hessian_eigenvalues": [
+    1.0000000000000002,
+    1.5,
+    2.000000000000002,
+    3.999999999999999,
+    6.0,
+    9.000000000000004
+  ],
+  "L": 9.000000000000004,
+  "mu": 1.0000000000000002,
+  "condition_number": 9.000000000000002,
+  "stable_step_interval": [
+    0.0,
+    0.22222222222222213
+  ],
+  "stable_interval_endpoints_excluded": true,
+  "reference_objective": 0.011345850994527484,
+  "reference_coefficients": [
+    1.98899180140226,
+    -0.9941580150482945,
+    0.5002897965124254,
+    0.0014180287102391648,
+    1.2051001197335145,
+    -0.7016965258407013
+  ],
+  "reference_gradient_norm": 4.697940629961209e-15,
+  "methods": {
+    "slow_0.1_over_L": {
+      "step_size": 0.011111111111111108,
+      "spectral_radius": 0.9888888888888889,
+      "final_objective": 0.07034631439064772,
+      "final_objective_gap": 0.05900046339612023,
+      "final_parameter_error": 0.3398991560439009,
+      "final_gradient_norm": 0.34899773284476404,
+      "objective_gap_ratio": 0.006183173433953737
+    },
+    "standard_1_over_L": {
+      "step_size": 0.11111111111111106,
+      "spectral_radius": 0.888888888888889,
+      "final_objective": 0.011345850994527569,
+      "final_objective_gap": 8.500145032286355e-17,
+      "final_parameter_error": 1.3008566003908079e-08,
+      "final_gradient_norm": 1.3008565339958448e-08,
+      "objective_gap_ratio": 8.908043754761921e-18
+    },
+    "near_limit_1.9_over_L": {
+      "step_size": 0.21111111111111103,
+      "spectral_radius": 0.8999999999999999,
+      "final_objective": 0.011345850994532539,
+      "final_objective_gap": 5.054984208996416e-15,
+      "final_parameter_error": 3.349275234931786e-08,
+      "final_gradient_norm": 3.014347701150536e-07,
+      "objective_gap_ratio": 5.297559081913518e-16
+    },
+    "unstable_2.1_over_L": {
+      "step_size": 0.23333333333333325,
+      "spectral_radius": 1.1,
+      "final_objective": 39009502981400.25,
+      "final_objective_gap": 39009502981400.24,
+      "final_parameter_error": 2944278.933849707,
+      "final_gradient_norm": 26498510.404647347,
+      "objective_gap_ratio": 4088146238563.1724
+    }
+  }
+}
