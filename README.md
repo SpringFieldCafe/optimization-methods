@@ -101,6 +101,8 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | `results/studies/figures/` | 14 张 Matplotlib 图，含收敛、边界、谱、条件数、差分、噪声、拟合、等高线和总览 |
 | `results/studies/summary.json`、`metadata.json` | 真实指标汇总、参数、随机种子及运行版本 |
 
+研究表格与历史同时保存 CSV 和 JSON，原始目标差不截断；半对数绘图仅对显示使用 `1e-16` 下限。最优目标、优化参数误差和含噪估计误差分别记录，避免把数值收敛等同于恢复真实系数。研究脚本的 `--output-dir` 指定结果根目录，并在其下分别建立 `lab02/` 和 `studies/`。
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
