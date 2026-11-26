@@ -147,7 +147,7 @@ def main():
 
     summary = {"defaults": defaults, "sample_comparison": sample_rows, "radius_comparison": radius_rows, "hessian_comparison": matrix_rows, "csv_audit_max_error": error, "environment": {"python": platform.python_version(), "numpy": np.__version__, "matplotlib": matplotlib.__version__}}
     (OUT / "study_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
-    print(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False))
+    print(f"samples={len(sample_rows)} radii={len(radius_rows)} hessians={len(matrix_rows)} audit_error={error:.2e}")
 
 
 if __name__ == "__main__":
