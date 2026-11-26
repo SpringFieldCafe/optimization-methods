@@ -48,6 +48,11 @@ python src/run_studies.py
 
 实验一的 7 项自动测试均通过。实验报告与课程文档仅在本地保存。
 
+## 实验三
+
+实验三使用 Python 3.10+、NumPy、SciPy 的 HiGHS 求解器和 Matplotlib，依赖见 `exp03/requirements.txt`。本机在 `pg` 环境用 Python 3.10.20 运行。实验使用固定的资源表、利润向量和容量增量，无随机输入。题目中的 `code/` 对应本仓库的 `src/`。
+
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
