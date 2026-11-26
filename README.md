@@ -92,6 +92,7 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | 结果 | 内容 |
 | --- | --- |
 | [默认结果](exp03/results/lab03/) | 课程程序生成的顶点表、扰动表、指标与双面板图 |
+| [顶点利润](exp03/results/studies/vertex_profits.csv) | 逐顶点比较原利润和修改后的利润 |
 
 
 ## 许可证
