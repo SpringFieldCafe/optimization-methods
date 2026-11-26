@@ -99,6 +99,7 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | `results/studies/noise/` | 噪声标准差 0、0.15、0.3 的数据、残差及两类参数误差 |
 | `results/studies/spectral/` | 归一化步长与所有特征方向乘子的连续扫描 |
 | `results/studies/figures/` | 14 张 Matplotlib 图，含收敛、边界、谱、条件数、差分、噪声、拟合、等高线和总览 |
+| `results/studies/summary.json`、`metadata.json` | 真实指标汇总、参数、随机种子及运行版本 |
 
 ## 许可证
 
