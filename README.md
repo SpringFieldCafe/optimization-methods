@@ -96,6 +96,7 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | [小扰动](exp03/results/studies/small_perturbations.csv) | 6 组影子价格预测与重求解误差 |
 | [指定增量](exp03/results/studies/capacity_cases.csv) · [完整扫描](exp03/results/studies/capacity_sweep.csv) | 实测产量、利润、影子价格、余量、活跃的非负约束和解析对照 |
 | [汇总](exp03/results/studies/summary.json) · [数值检查](exp03/results/studies/self_checks.csv) | 版本、参数、两处分段模型、最优边和 25 项数值检查 |
+| [补充图片](exp03/results/studies/figures/) | 可行域、最优性、小扰动、分段利润、产量轨迹、影子价格与最优边 |
 
 
 ## 许可证
