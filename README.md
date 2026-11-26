@@ -79,6 +79,8 @@ python -X utf8 src/check_progress.py --labs 02
 conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 ```
 
+默认随机种子为 `20261002`，120 个样本、6 个特征、噪声标准差 `0.15`、零初值和 160 步迭代；对照 `0.1/L`、`1/L`、`1.9/L`、`2.1/L`。实测最优目标为 `0.011345850994527484`，`L=9`、`mu=1`、Hessian 条件数为 `9`。标准步长终点参数误差与梯度范数均约为 `1.30e-8`；过大步长目标差扩大约 `4.09e12` 倍，全部输出保持有限。
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
