@@ -63,6 +63,14 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 
 进度检查现返回 `0`，5 项独立测试全部通过。研究脚本先运行默认实验，再执行全部参数对照；全部 5663 条研究历史已用特征分解闭式迭代独立核对，最大范数相对差约为 `5.99e-14`。上述命令关闭 Conda 的输出捕获并启用 Python UTF-8 模式，避免 Windows 下中文输出的编码错误。
 
+在其他机器上，可从当前实验的 `environment.yml` 使用南京大学镜像创建独立环境：
+
+```bash
+conda env create -f environment.yml
+conda activate optimization-methods-exp02
+python -X utf8 src/check_progress.py --labs 02
+```
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
