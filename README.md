@@ -68,6 +68,8 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | 资源 1 用量 | 1 | 1 | 4 |
 | 资源 2 用量 | 2 | 1 | 5 |
 
+产量 $x_1,x_2$ 为非负连续变量。原始问题最大化 $p^\top x$，约束为 $Ax\le b$ 和 $x\ge0$。对偶问题最小化 $b^\top y$，约束为 $A^\top y\ge p$ 和 $y\ge0$。HiGHS 最小化 $-p^\top x$，程序将容量边际值取负得到利润影子价格。
+
 
 ## 许可证
 
