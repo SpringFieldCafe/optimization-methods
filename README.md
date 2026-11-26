@@ -84,6 +84,7 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | Hessian 条件数 | 谱半径 | 第 160 步参数误差 | 参数与梯度均小于 1e-6 的首次步数 |
 | --- | --- | --- | --- |
 | 9 | 0.888889 | 1.30086e-8 | 124 |
+| 45 | 0.977778 | 0.0542098 | 646 |
 
 ## 许可证
 
