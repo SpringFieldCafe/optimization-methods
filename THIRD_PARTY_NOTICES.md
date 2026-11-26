@@ -10,5 +10,8 @@
 | `exp01/doc/lab01_student.pdf` | `lab01_student(1).pdf` |
 | `exp01/src/lab01_convexity.py` 中的课程初始代码 | `lab01_convexity(1).py` |
 | `exp01/src/check_progress.py` 中的课程初始代码 | `check_progress(1).py` |
+| `exp02/doc/lab02_student.pdf` | `lab02_student.pdf` |
+| `exp02/src/lab02_least_squares.py` 中的课程初始代码 | `lab02_least_squares.py` |
+| `exp02/src/check_progress.py` 中的课程初始代码 | `check_progress.py` |
 
 原作者及具体授权以课程发布方的说明为准；后续补充来源或原始授权时，应同步更新本说明并保留原始声明。
