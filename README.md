@@ -73,6 +73,12 @@ python -X utf8 src/check_progress.py --labs 02
 
 也可在已有 Python 3.10 或更高版本的环境中运行 `python -m pip install --index-url https://mirror.nju.edu.cn/pypi/web/simple -r requirements.txt`。依赖版本记录在当前实验的 `requirements.txt` 中。
 
+单独复现默认四步长时，在 `exp02` 目录运行：
+
+```bash
+conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
+```
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
