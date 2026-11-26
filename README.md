@@ -60,6 +60,14 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 
 `src/run_studies.py` 先运行课程默认程序，再做全部对照和绘图，可用 `--output-dir` 指定结果根目录。单独运行 `src/lab03_linear_programming.py` 可生成 `results/lab03/` 下的四个课程默认输出。
 
+### 模型与默认解
+
+| 每单位产量对应的数值 | 产品 1 | 产品 2 | 可用容量 |
+| --- | --- | --- | --- |
+| 单位利润 | 3 | 2 | |
+| 资源 1 用量 | 1 | 1 | 4 |
+| 资源 2 用量 | 2 | 1 | 5 |
+
 
 ## 许可证
 
