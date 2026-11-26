@@ -52,6 +52,15 @@ python src/run_studies.py
 
 实验实现平均平方残差目标的梯度、梯度 Lipschitz 常数及固定步长更新，使用 `numpy.linalg.lstsq` 作为独立参照。已完成默认复现、四步长对照、稳定边界、条件数对照、中心差分及噪声分析。题目中的 `code/` 路径在本仓库中对应 `src/`。
 
+本机使用现有 Anaconda `pg` 环境完成验证，版本为 Python 3.10.20、NumPy 2.2.6、matplotlib 3.10.8，未更改其依赖。进入实验目录后运行：
+
+```bash
+cd exp02
+conda run --no-capture-output -n pg python -X utf8 src/check_progress.py --labs 02
+conda run --no-capture-output -n pg python -X utf8 -B -m unittest discover -s tests -v
+conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
+```
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
