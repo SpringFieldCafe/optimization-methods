@@ -94,6 +94,7 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | [默认结果](exp03/results/lab03/) | 课程程序生成的顶点表、扰动表、指标与双面板图 |
 | [顶点利润](exp03/results/studies/vertex_profits.csv) | 逐顶点比较原利润和修改后的利润 |
 | [小扰动](exp03/results/studies/small_perturbations.csv) | 6 组影子价格预测与重求解误差 |
+| [指定增量](exp03/results/studies/capacity_cases.csv) · [完整扫描](exp03/results/studies/capacity_sweep.csv) | 实测产量、利润、影子价格、余量、活跃的非负约束和解析对照 |
 
 
 ## 许可证
