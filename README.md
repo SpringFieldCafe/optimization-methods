@@ -95,6 +95,7 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | [顶点利润](exp03/results/studies/vertex_profits.csv) | 逐顶点比较原利润和修改后的利润 |
 | [小扰动](exp03/results/studies/small_perturbations.csv) | 6 组影子价格预测与重求解误差 |
 | [指定增量](exp03/results/studies/capacity_cases.csv) · [完整扫描](exp03/results/studies/capacity_sweep.csv) | 实测产量、利润、影子价格、余量、活跃的非负约束和解析对照 |
+| [汇总](exp03/results/studies/summary.json) · [数值检查](exp03/results/studies/self_checks.csv) | 版本、参数、两处分段模型、最优边和 25 项数值检查 |
 
 
 ## 许可证
