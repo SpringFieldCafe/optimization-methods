@@ -95,6 +95,7 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | `results/studies/default/` | 带参数坐标的完整历史，第 0、20、80、160 步对照 |
 | `results/studies/boundary/` | 七种步长的误差、实际更新与特征方向投影 |
 | `results/studies/condition/` | 三组条件数的输入数据、完整历史与阈值检查 |
+| `results/studies/finite_difference/` | 坐标 0、1 在 h=1e-5 的差分核对及步长敏感性扫描 |
 
 ## 许可证
 
