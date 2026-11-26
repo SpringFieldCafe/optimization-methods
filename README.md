@@ -93,6 +93,7 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | --- | --- |
 | `results/lab02/` | 默认原始数据、四法完整历史、指标及课程默认图 |
 | `results/studies/default/` | 带参数坐标的完整历史，第 0、20、80、160 步对照 |
+| `results/studies/boundary/` | 七种步长的误差、实际更新与特征方向投影 |
 
 ## 许可证
 
