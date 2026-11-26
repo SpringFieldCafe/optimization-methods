@@ -1,0 +1,87 @@
+{
+  "experiment": "lab02_all_tasks",
+  "seed": 20261002,
+  "versions": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "fixed_parameters": {
+    "samples": 120,
+    "features": 6,
+    "default_eigenvalues": [
+      1.0,
+      1.5,
+      2.0,
+      4.0,
+      6.0,
+      9.0
+    ],
+    "true_coefficients": [
+      2.0,
+      -1.0,
+      0.5,
+      0.0,
+      1.2,
+      -0.7
+    ],
+    "default_noise_std": 0.15,
+    "common_iterations": 160,
+    "tolerance": 1e-06,
+    "maximum_extended_budget": 10000,
+    "initial_point": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_gradient": [
+      -1.98899180140226,
+      1.4912370225724427,
+      -1.0005795930248491,
+      -0.005672114840955703,
+      -7.230600718401089,
+      6.3152687325663095
+    ],
+    "first_standard_iterate": [
+      0.22099908904469548,
+      -0.1656930025080491,
+      0.1111755103360943,
+      0.0006302349823284112,
+      0.8034000798223428,
+      -0.7016965258407007
+    ],
+    "finite_difference_coordinates": [
+      0,
+      1
+    ],
+    "finite_difference_h": 1e-05,
+    "noise_sample_policy": "Reuse main.make_data(); extract and scale the same realized Gaussian noise. No module globals are modified."
+  },
+  "notes": [
+    "All stored objective gaps are raw objective differences, including zeros and small negative values.",
+    "A 1e-16 floor is applied only inside semilogy plotting, never to stored histories.",
+    "quadratic_gap is the independent nonnegative quadratic error energy; it diagnoses cancellation in raw gaps.",
+    "The boundary behavior of the maximum-eigenvalue mode depends on its initial projection being nonzero.",
+    "Reference residual, optimization error and noise-induced estimation error measure different quantities.",
+    "Condition comparisons retain the same orthogonal directions, noise realization, true coefficients and zero initial point."
+  ],
+  "figures": [
+    "studies/figures/01_default_convergence.png",
+    "studies/figures/02_common_checkpoints.png",
+    "studies/figures/03_spectral_radius_and_factors.png",
+    "studies/figures/04_boundary_signed_direction.png",
+    "studies/figures/05_boundary_error_and_updates.png",
+    "studies/figures/06_condition_common_budget.png",
+    "studies/figures/07_condition_extended_budget.png",
+    "studies/figures/08_finite_difference.png",
+    "studies/figures/09_noise_convergence.png",
+    "studies/figures/10_noise_residual_and_estimation.png",
+    "studies/figures/11_default_fit_and_residuals.png",
+    "studies/figures/12_coordinate_contours_and_paths.png",
+    "studies/figures/13_eigenvector_error_components.png",
+    "studies/figures/14_study_overview.png"
+  ]
+}
