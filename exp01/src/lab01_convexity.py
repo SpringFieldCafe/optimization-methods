@@ -130,4 +130,4 @@ if __name__ == "__main__":
         result = run(args.output_dir)
     except NotImplementedError as exc:
         parser.exit(2, f"实验尚未完成：{exc}\n请补全对应函数后重新运行。\n")
-    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    print(f"disk={result['disk_membership_violations']} ring={result['annulus_membership_violations']} convex={result['convex_jensen_violations']} saddle={result['saddle_jensen_violations']}")
