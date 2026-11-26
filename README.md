@@ -85,6 +85,7 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | --- | --- | --- | --- |
 | 9 | 0.888889 | 1.30086e-8 | 124 |
 | 45 | 0.977778 | 0.0542098 | 646 |
+| 180 | 0.994444 | 0.800000 | 2600 |
 
 ## 许可证
 
