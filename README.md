@@ -96,6 +96,7 @@ conda run --no-capture-output -n pg python -X utf8 src/lab02_least_squares.py
 | `results/studies/boundary/` | 七种步长的误差、实际更新与特征方向投影 |
 | `results/studies/condition/` | 三组条件数的输入数据、完整历史与阈值检查 |
 | `results/studies/finite_difference/` | 坐标 0、1 在 h=1e-5 的差分核对及步长敏感性扫描 |
+| `results/studies/noise/` | 噪声标准差 0、0.15、0.3 的数据、残差及两类参数误差 |
 
 ## 许可证
 
