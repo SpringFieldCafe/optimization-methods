@@ -27,11 +27,28 @@ Desktop.ini
 # 本地课程材料与报告不上传，保留原始内容
 /example/
 /exp*/doc/
+/exp02/doc/lab02_materials.zip
 /exp*/report/
 /exp*/.local/
+/exp*/submission/
 *.docx
 *.doc
 *.pdf
 
 # 本地代理工作规范
 /AGENTS.md
+/AGENTS.md.backup.*
+
+# AOCI agent host integration (machine-bound; do not commit)
+.codex/config.toml
+.codex/config.toml.backup.*
+
+# Local agent configuration
+/.mcp.json
+/.mcp.json.backup.*
+
+# Local AOCI index and runtime
+/aoci.txt
+/aoci.code.txt
+/aoci.meta.txt
+/.aoci/
