@@ -9,6 +9,7 @@
 | 01 | 凸集、凸函数与数值反例 | [exp01](exp01/) | 已完成，含参数对照与数值验证 |
 | 02 | 最小二乘与梯度下降的步长选择 | [exp02](exp02/) | 已完成五项任务、参数对照、15 张图及数值验证 |
 | 03 | 线性规划资源配置、对偶与影子价格 | [exp03](exp03/) | 已完成五项任务与 8 张图 |
+| 04 | 单纯形约束二次规划与投影梯度法 | [exp04](exp04/) | 已完成五项任务与 9 张图 |
 
 每次实验使用独立目录，按 `exp01`、`exp02`、`exp03` 等编号组织。实验目录中的 `src` 存放源代码，`doc` 存放题目与参考文档，`results` 存放运行结果，`report` 存放实验报告。
 
@@ -153,6 +154,49 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | [指定增量](exp03/results/studies/capacity_cases.csv) · [完整扫描](exp03/results/studies/capacity_sweep.csv) | 实测产量、利润、影子价格、余量、活跃的非负约束和解析对照 |
 | [汇总](exp03/results/studies/summary.json) · [数值检查](exp03/results/studies/self_checks.csv) | 版本、参数、两处分段模型、最优边和 25 项数值检查 |
 | [补充图片](exp03/results/studies/figures/) | 可行域、最优性、小扰动、分段利润、产量轨迹、影子价格与最优边 |
+
+## 实验四
+
+实验四实现欧氏单纯形投影、凸二次目标梯度和投影梯度更新。本机在现有 `pg` 环境运行，使用 Python 3.10.20、NumPy 2.2.6、SciPy 1.15.2 和 Matplotlib 3.10.8。
+
+```bash
+cd exp04
+conda run --no-capture-output -n pg python -X utf8 -B src/check_progress.py --labs 04
+conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
+```
+
+`src/lab04_projected_gradient.py` 可单独运行讲义基准。`src/run_studies.py` 复现基准和全部对照，支持 `--output-dir` 指定结果根目录。各组对照分别保存指标和完整迭代历史。
+
+输入由固定随机种子 `202604` 生成，共 8 个合成资产，初始权重均为 1/8。协方差最小特征值为 `0.0100047025`，正对角项使其严格正定。在正风险系数下，Hessian 严格正定，非空紧致单纯形上的最优权重唯一。
+
+手算向量 `(0.2, -0.4, 1.3)` 的欧氏投影为 `(0, 0, 1)`，平方距离为 `0.29`。截断归一化得到 `(2/15, 0, 13/15)`，平方距离为 `317/900`。两者都满足预算与非负约束。
+
+基准 γ = 3 在第 90 次迭代满足 `1e-9` 映射范数容差，最终目标值为 `-0.12830941784546`。预算误差为 `0`，映射范数为 `8.73e-10`，KKT 残差为 `7.27e-10`。相对 SLSQP 的目标绝对差为 `2.98e-14`，权重二范数差为 `6.9e-07`。第 3、5 个资产权重为零，对应的下界乘子为正。
+
+| γ | 合成收益 | 方差 | 正权重数 | 迭代数 |
+| --- | --- | --- | --- | --- |
+| 0.5 | 0.14638430 | 0.01818920 | 3 | 47 |
+| 3 | 0.13861087 | 0.00686763 | 6 | 90 |
+| 12 | 0.12860080 | 0.00344505 | 7 | 164 |
+
+所有对照共享同一协方差、合成收益向量和均匀初值。权重按资产 1 至 8 排列，方差为 $w^\top\Sigma w$。在三组 γ 中，风险惩罚增大时，实测方差和收益下降，正权重数由 3 增至 7。
+
+| 步长 | 实际 α | 迭代数 | 终止映射范数 | 终止目标值 |
+| --- | --- | --- | --- | --- |
+| 0.2/L | 0.50184043 | 482 | 9.82e-10 | -0.128309417845 |
+| 1/L | 2.50920216 | 90 | 8.73e-10 | -0.128309417845 |
+
+两种步长达到相同容差时，保守步长多用 392 次迭代。同一模型下两组最终目标绝对差为 `2.78e-17`。
+
+逐次轨迹包含初值与终止点，共 574 条记录，按 `w > 1e-06` 统计正权重。资产 3、5 在 `1/L` 下分别于第 1、2 步归零，在 `0.2/L` 下分别于第 4、10 步归零。随后正权重集合保持稳定，其余权重继续调整，直到达到投影梯度映射的停止容差。
+
+| 保存结果 | 内容 |
+| --- | --- |
+| [基准结果](exp04/results/lab04/) | 默认三联图、协方差、权重、迭代历史与最优性指标 |
+| [投影](exp04/results/studies/projection.csv) · [特征值](exp04/results/studies/spectrum.csv) · [KKT](exp04/results/studies/kkt_by_asset.csv) | 两种投影结果、协方差与 Hessian 特征值及逐资产乘子 |
+| [风险对照](exp04/results/studies/risk_comparison.csv) · [步长对照](exp04/results/studies/step_comparison.csv) | 各组实际步长、终止指标、权重、收益与方差 |
+| [逐次权重](exp04/results/studies/step_weight_history.csv) · [轨迹图](exp04/results/studies/figures/step_weight_trajectories.png) | 两种步长下每一步的 8 个权重、正权重数和资产集合 |
+| [汇总](exp04/results/studies/summary.json) · [数值检查](exp04/results/studies/self_checks.csv) · [补充图](exp04/results/studies/figures/) | 运行环境、参数、全部数值检查和可视化 |
 
 ## 许可证
 
