@@ -1,0 +1,26 @@
+{
+  "gamma": 0.5,
+  "step_factor": 1.0,
+  "lipschitz": 0.0664221755572331,
+  "step_size": 15.055212985885165,
+  "iterations": 47,
+  "objective": -0.1418369992548906,
+  "mapping_norm": 7.363786227644247e-10,
+  "kkt_residual": 5.700770133731936e-10,
+  "synthetic_return": 0.14638429907699144,
+  "variance": 0.018189199288403332,
+  "positive_weights": 3,
+  "sum_error": 0.0,
+  "minimum_weight": 0.0,
+  "max_objective_increase": 0.0,
+  "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.40419910036872364,
+    0.0,
+    0.5257987384480226,
+    0.0,
+    0.07000216118325386
+  ]
+}
