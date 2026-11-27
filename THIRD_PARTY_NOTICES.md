@@ -13,5 +13,8 @@
 | `exp02/doc/lab02_student.pdf` | `lab02_student.pdf` |
 | `exp02/src/lab02_least_squares.py` 中的课程初始代码 | `lab02_least_squares.py` |
 | `exp02/src/check_progress.py` 中的课程初始代码 | `check_progress.py` |
+| `exp03/doc/lab03_student.pdf` | `lab03_student.pdf` |
+| `exp03/src/lab03_linear_programming.py` 中的课程初始代码 | `lab03_linear_programming.py` |
+| `exp03/src/check_progress.py` 中的课程初始代码 | `check_progress.py` |
 
 原作者及具体授权以课程发布方的说明为准；后续补充来源或原始授权时，应同步更新本说明并保留原始声明。
