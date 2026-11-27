@@ -16,5 +16,9 @@
 | `exp03/doc/lab03_student.pdf` | `lab03_student.pdf` |
 | `exp03/src/lab03_linear_programming.py` 中的课程初始代码 | `lab03_linear_programming.py` |
 | `exp03/src/check_progress.py` 中的课程初始代码 | `check_progress.py` |
+| `exp04/doc/lab04_student.pdf` | `lab04_student.pdf` |
+| `exp04/src/lab04_projected_gradient.py` 中的课程初始代码 | `lab04_projected_gradient.py` |
+| `exp04/src/check_progress.py` 中的课程初始代码 | `check_progress.py` |
+| `exp04/requirements.txt` 中的课程依赖清单 | `requirements.txt` |
 
 原作者及具体授权以课程发布方的说明为准；后续补充来源或原始授权时，应同步更新本说明并保留原始声明。
