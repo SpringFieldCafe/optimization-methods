@@ -1,0 +1,9 @@
+name: optimization-methods-exp03
+channels:
+  - https://mirror.nju.edu.cn/anaconda/cloud/conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.20
+  - numpy=2.2.6
+  - scipy=1.15.2
+  - matplotlib=3.10.8
