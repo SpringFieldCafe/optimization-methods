@@ -1,0 +1,55 @@
+﻿check,value,tolerance,passed
+recreated_covariance,0.0,1e-14,True
+recreated_returns,0.0,1e-14,True
+covariance_symmetry,0.0,1e-14,True
+central_difference_gradient,9.891476526746601e-12,1e-09,True
+diagonal_lower_eigenvalue_bound,0.0,1e-14,True
+baseline_saved_returns,0.0,1e-14,True
+baseline_saved_weights,0.0,1e-14,True
+projection_manual_vector,0.0,1e-14,True
+projection_idempotence,0.0,1e-14,True
+projection_manual_distance,5.551115123125783e-17,1e-14,True
+normalization_manual_distance,5.551115123125783e-17,1e-14,True
+projection_feasibility,0.0,1e-14,True
+normalization_feasibility,0.0,1e-14,True
+default budget error,0.0,1e-12,True
+default negative weight,0.0,1e-12,True
+default mapping norm,8.732885748030773e-10,1e-08,True
+default kkt residual,7.270255925062585e-10,1e-07,True
+default objective gap,2.9781732635569824e-14,1e-08,True
+default weight l2 error,6.895829820564333e-07,1e-05,True
+risk_1_budget,0.0,1e-12,True
+risk_1_nonnegative,0.0,1e-12,True
+risk_1_mapping,7.363786227644247e-10,1e-09,True
+risk_1_kkt,5.700770133731936e-10,1e-07,True
+risk_1_objective_increase,0.0,1e-14,True
+risk_2_budget,0.0,1e-12,True
+risk_2_nonnegative,0.0,1e-12,True
+risk_2_mapping,8.732885748030773e-10,1e-09,True
+risk_2_kkt,7.270255925062585e-10,1e-07,True
+risk_2_objective_increase,2.7755575615628914e-17,1e-14,True
+risk_3_budget,1.1102230246251565e-16,1e-12,True
+risk_3_nonnegative,0.0,1e-12,True
+risk_3_mapping,9.195877846316605e-10,1e-09,True
+risk_3_kkt,6.227908050382425e-10,1e-07,True
+risk_3_objective_increase,2.7755575615628914e-17,1e-14,True
+step_1_budget,0.0,1e-12,True
+step_1_nonnegative,0.0,1e-12,True
+step_1_mapping,9.816801158865369e-10,1e-09,True
+step_1_kkt,8.180299354565435e-10,1e-07,True
+step_1_objective_increase,5.551115123125783e-17,1e-14,True
+step_2_budget,0.0,1e-12,True
+step_2_nonnegative,0.0,1e-12,True
+step_2_mapping,8.732885748030773e-10,1e-09,True
+step_2_kkt,7.270255925062585e-10,1e-07,True
+step_2_objective_increase,2.7755575615628914e-17,1e-14,True
+nonincreasing_variance,0.0,1e-12,True
+same_objective_across_steps,2.7755575615628914e-17,1e-12,True
+same_weights_across_steps,1.6320026051644152e-09,1e-07,True
+default_repeated_objective,0.0,1e-14,True
+step_0.2_weight_history_end_weights,0.0,1e-14,True
+step_0.2_weight_history_objectives,0.0,1e-14,True
+step_0.2_weight_history_feasibility,5.551115123125783e-16,1e-12,True
+step_1_weight_history_end_weights,0.0,1e-14,True
+step_1_weight_history_objectives,0.0,1e-14,True
+step_1_weight_history_feasibility,4.440892098500626e-16,1e-12,True
