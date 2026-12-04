@@ -1,0 +1,6 @@
+# Python 3.10 or newer. The existing pg environment satisfies these ranges.
+# All data are generated locally.
+numpy>=1.26,<3
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+seaborn>=0.13,<1

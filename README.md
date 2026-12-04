@@ -10,6 +10,7 @@
 | 02 | 最小二乘与梯度下降的步长选择 | [exp02](exp02/) | 已完成五项任务、参数对照、15 张图及数值验证 |
 | 03 | 线性规划资源配置、对偶与影子价格 | [exp03](exp03/) | 已完成五项任务与 8 张图 |
 | 04 | 单纯形约束二次规划与投影梯度法 | [exp04](exp04/) | 已完成五项任务与 9 张图 |
+| 05 | 正则逻辑回归与阻尼牛顿法 | [exp05](exp05/) | 已完成五项任务、23 项数值检查与 10 张图 |
 
 每次实验使用独立目录，按 `exp01`、`exp02`、`exp03` 等编号组织。实验目录中的 `src` 存放源代码，`doc` 存放题目与参考文档，`results` 存放运行结果，`report` 存放实验报告。
 
@@ -197,6 +198,49 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | [风险对照](exp04/results/studies/risk_comparison.csv) · [步长对照](exp04/results/studies/step_comparison.csv) | 各组实际步长、终止指标、权重、收益与方差 |
 | [逐次权重](exp04/results/studies/step_weight_history.csv) · [轨迹图](exp04/results/studies/figures/step_weight_trajectories.png) | 两种步长下每一步的 8 个权重、正权重数和资产集合 |
 | [汇总](exp04/results/studies/summary.json) · [数值检查](exp04/results/studies/self_checks.csv) · [补充图](exp04/results/studies/figures/) | 运行环境、参数、全部数值检查和可视化 |
+
+## 实验五
+
+使用随机种子 `202605` 生成 350 条样本与 6 个特征。模型对截距和 6 个特征系数同等施加 L2 正则。在同一数据、零初值、$\lambda=0.08$ 及梯度范数容差 $10^{-8}$ 下比较梯度下降与阻尼牛顿法。讲义中的 `code/` 对应仓库的 `src/`。
+
+本机沿用 `pg` 环境，使用 Python 3.10.20、NumPy 2.2.6、SciPy 1.15.2、Matplotlib 3.10.8 和 Seaborn 0.13.2。图表由 Matplotlib 导出，采用 Seaborn 配色与样式。进入 `exp05` 后运行以下命令。满足 `requirements.txt` 的 Python 3.10+ 环境也可直接执行对应的 `python` 命令。
+
+```bash
+cd exp05
+conda run --no-capture-output -n pg python -X utf8 -B src/check_progress.py --labs 05
+conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
+```
+
+`src/lab05_logistic_newton.py` 单独运行讲义基准。`src/run_studies.py` 同时生成基准和补充对照，支持 `--output-dir` 指定结果根目录。
+
+### 模型与对照结果
+
+设 $p=\sigma(Z\theta)$、$D=\operatorname{diag}(p_i(1-p_i))$。平均损失加 $\lambda\|\theta\|_2^2/2$ 后，梯度为 $Z^\top(p-y)/m+\lambda\theta$，Hessian 为 $Z^\top D Z/m+\lambda I$。权重满足 $0\le p_i(1-p_i)\le 1/4$，因此强凸下界为 $\lambda$，全局梯度 Lipschitz 上界为 $\|Z\|_2^2/(4m)+\lambda$。基准上界为 $6.54424428$，解处最小 Hessian 特征值为 $0.08717324$。
+
+以 $10^{-6}$ 做中心差分，梯度与 Hessian 的最大绝对误差分别为 $1.69\times10^{-10}$ 和 $8.82\times10^{-10}$。在 $s=-1000$ 和 $s=1000$ 时，稳定 softplus 的输出分别为 0、1000，稳定 sigmoid 的输出分别为 0、1。直接计算 $\exp(1000)$ 时发生上溢。
+
+| 方法与初值 | 迭代数 | 终止梯度范数 | 回溯总数 |
+| --- | ---: | ---: | ---: |
+| 阻尼牛顿法，零初值 | 4 | $6.37\times10^{-10}$ | 0 |
+| 梯度下降，零初值 | 1012 | $9.91\times10^{-9}$ | 0 |
+| 阻尼牛顿法，初始参数全为 5 | 11 | $2.13\times10^{-12}$ | 5 |
+
+零初值的两种方法最终目标均约为 $0.574969886142$，目标差为 $4.44\times10^{-16}$，参数二范数差为 $1.14\times10^{-7}$。远初值的前两次牛顿更新分别接受 $\alpha=0.5$、$0.25$，最终达到同一目标值。逐步记录保存了每次接受步长、回溯数和实际目标变化。
+
+| 正则化 $\lambda$ | 参数二范数 | 训练准确率 | 牛顿迭代数 |
+| ---: | ---: | ---: | ---: |
+| 0.02 | 0.951996 | 70.29% | 5 |
+| 0.08 | 0.669025 | 69.43% | 4 |
+| 0.30 | 0.395689 | 67.71% | 4 |
+
+### 保存结果
+
+| 结果 | 内容 |
+| --- | --- |
+| [基准结果](exp05/results/lab05/) | 样本、迭代记录、指标和课程三联图 |
+| [导数](exp05/results/studies/derivatives.csv) · [差分步长](exp05/results/studies/difference_steps.csv) · [曲率](exp05/results/studies/hessian_spectra.csv) · [稳定计算](exp05/results/studies/stable_evaluation.csv) | 导数、谱界和极端分数的实测检查 |
+| [参数轨迹](exp05/results/studies/parameter_history.csv) · [线搜索](exp05/results/studies/line_search.csv) · [正则化对照](exp05/results/studies/regularization.csv) · [训练预测](exp05/results/studies/training_predictions.csv) | 参数、Armijo 步长、正则化指标和逐样本预测 |
+| [运行汇总](exp05/results/studies/summary.json) · [数值检查](exp05/results/studies/self_checks.csv) · [补充图](exp05/results/studies/figures/) | 运行参数、23 项检查和 9 张补充图 |
 
 ## 许可证
 
