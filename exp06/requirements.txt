@@ -1,0 +1,2 @@
+# Python 3.10 or newer. All data are generated locally.
+numpy>=1.26,<3
