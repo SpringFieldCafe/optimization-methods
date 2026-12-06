@@ -12,3 +12,4 @@ import seaborn as sns
 BLUE = "#0F4D92"
 RED = "#B64342"
 GRAY = "#666666"
+FLOOR = 1e-16
