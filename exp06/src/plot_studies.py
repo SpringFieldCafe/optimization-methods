@@ -8,3 +8,5 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 import seaborn as sns
+
+BLUE = "#0F4D92"
