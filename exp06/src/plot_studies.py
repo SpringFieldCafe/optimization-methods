@@ -10,3 +10,4 @@ import numpy as np
 import seaborn as sns
 
 BLUE = "#0F4D92"
+RED = "#B64342"
