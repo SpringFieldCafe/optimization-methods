@@ -23,3 +23,38 @@ def save(fig, path):
     fig.tight_layout(pad=1.25)
     fig.savefig(path, dpi=300, facecolor="white")
     plt.close(fig)
+
+
+def baseline(path, histories, truth, fitted, metrics):
+    fig, axes = plt.subplots(1, 3, figsize=(12.4, 3.55))
+    reference = metrics["qp_reference_objective"]
+    for method, color, style in (("ista", RED, "--"), ("fista", BLUE, "-")):
+        k, obj, mapping = np.asarray(histories[method]).T
+        options = dict(color=color, linestyle=style, linewidth=1.8, label=method.upper())
+        sns.lineplot(x=k, y=np.maximum(np.abs(obj - reference), FLOOR), ax=axes[0], **options)
+        sns.lineplot(x=k, y=np.maximum(mapping, FLOOR), ax=axes[1], **options)
+    axes[0].set(
+        yscale="log", title="(a) Convergence", xlabel="Iteration", ylabel=r"$|F(w_k)-F_{\mathrm{QP}}|$"
+    )
+    axes[0].legend(loc="upper right")
+    axes[1].set(yscale="log", title="(b) Stationarity", xlabel="Iteration", ylabel=r"$\|G_\alpha(w_k)\|_2$")
+    axes[1].axhline(metrics["mapping_tolerance"], color=GRAY, linestyle=":", linewidth=1.3)
+    axes[1].get_legend().remove()
+    x = np.arange(1, len(truth) + 1)
+    sns.scatterplot(
+        x=x,
+        y=truth,
+        marker="o",
+        s=54,
+        facecolor="none",
+        edgecolor=GRAY,
+        linewidth=1.2,
+        label="Truth",
+        ax=axes[2],
+    )
+    sns.scatterplot(x=x, y=fitted, marker="D", s=23, color=BLUE, linewidth=0, label="FISTA", ax=axes[2])
+    axes[2].set(
+        title="(c) Coefficients", xlabel="Feature (1-based)", ylabel="Coefficient", xticks=[1, 10, 20, 30, 40]
+    )
+    axes[2].legend(loc="upper right")
+    save(fig, path)
