@@ -97,3 +97,26 @@ def fista_changes(path, history, increase_threshold):
     ax.set_yscale("symlog", linthresh=increase_threshold)
     ax.set_yticks([-1e-1, -1e-5, -1e-9, 0, 1e-9, 1e-6, 1e-3])
     save(fig, path)
+
+
+def regularization_tradeoff(path, cases):
+    fig, axes = plt.subplots(1, 3, figsize=(11.3, 3.3))
+    lambdas = [row["lambda"] for row in cases]
+    panels = (
+        ("nonzero_coefficients", "Nonzero coefficients", "(a) Sparsity"),
+        ("training_rmse", "Training RMSE", "(b) Fit"),
+        ("coefficient_error_l2", r"$\|w-w_{\mathrm{true}}\|_2$", "(c) Recovery"),
+    )
+    for ax, (key, label, title) in zip(axes, panels):
+        sns.lineplot(
+            x=lambdas,
+            y=[row[key] for row in cases],
+            marker="o",
+            markersize=7,
+            linewidth=1.8,
+            color=BLUE,
+            ax=ax,
+        )
+        ax.set(xlabel=r"Regularization $\lambda$", ylabel=label, title=title, xticks=lambdas)
+    axes[0].yaxis.set_major_locator(MaxNLocator(integer=True))
+    save(fig, path)
