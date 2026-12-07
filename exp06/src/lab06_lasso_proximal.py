@@ -22,3 +22,15 @@ MAX_ITER = 30000
 SUPPORT_THRESHOLD = 1e-6
 INCREASE_THRESHOLD = 1e-13
 THRESHOLD_EXAMPLE = (-2.0, -0.4, 0.0, 0.7, 2.0)
+
+
+def make_data():
+    """生成有相邻相关性的特征，并按每列均方根标准化。"""
+    rng = np.random.default_rng(SEED)
+    feature_covariance = 0.7 ** np.abs(np.arange(N_FEATURES)[:, None] - np.arange(N_FEATURES))
+    a = rng.normal(size=(N_SAMPLES, N_FEATURES)) @ np.linalg.cholesky(feature_covariance).T
+    a /= np.sqrt(np.mean(a * a, axis=0))
+    truth = np.zeros(N_FEATURES)
+    truth[[0, 4, 9, 15, 24, 31]] = [2.0, -1.7, 1.4, -1.1, 0.8, -0.6]
+    b = a @ truth + 0.08 * rng.normal(size=N_SAMPLES)
+    return a, b, truth
