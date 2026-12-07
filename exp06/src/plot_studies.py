@@ -58,3 +58,19 @@ def baseline(path, histories, truth, fitted, metrics):
     )
     axes[2].legend(loc="upper right")
     save(fig, path)
+
+
+def threshold_curve(path, example):
+    fig, ax = plt.subplots(figsize=(7.2, 3.35))
+    tau = example["threshold"]
+    x = np.array([-2.3, -tau, tau, 2.3])
+    y = np.array([-2.3 + tau, 0.0, 0.0, 2.3 - tau])
+    ax.axvspan(-tau, tau, color=BLUE, alpha=0.09)
+    ax.plot([-2.3, 2.3], [-2.3, 2.3], color=GRAY, linestyle=":", linewidth=1.2)
+    sns.lineplot(x=x, y=y, ax=ax, color=BLUE, label="Soft-threshold")
+    sns.scatterplot(
+        x=example["input"], y=example["output"], ax=ax, color=RED, s=56, label="Five checked inputs", zorder=4
+    )
+    ax.set(xlabel=r"Input $v$", ylabel=r"$S_{0.5}(v)$", xlim=(-2.35, 2.35))
+    ax.legend(loc="upper left")
+    save(fig, path)
