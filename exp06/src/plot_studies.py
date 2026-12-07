@@ -159,3 +159,21 @@ def zero_threshold(path, gradient_abs, metrics):
     )
     ax.legend(loc="center right", bbox_to_anchor=(1, 0.66))
     save(fig, path)
+
+
+def save_figures(output_dir, histories, truth, fitted, gradient_abs, metrics):
+    figures = output_dir / "figures"
+    figures.mkdir(exist_ok=True)
+    style = {
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "axes.titlesize": 12,
+        "axes.labelsize": 11,
+        "legend.frameon": False,
+    }
+    with sns.axes_style("ticks"), sns.plotting_context("notebook"), plt.rc_context(style):
+        baseline(output_dir / "figure.png", histories, truth, fitted, metrics)
+        threshold_curve(figures / "soft_threshold.png", metrics["soft_threshold_example"])
+        fista_changes(figures / "fista_changes.png", histories["fista"], metrics["increase_threshold"])
+        regularization_tradeoff(figures / "regularization.png", metrics["regularization_comparisons"])
+        tolerance_stops(figures / "tolerance.png", histories["fista"], metrics["tolerance_comparisons"])
+        zero_threshold(figures / "zero_threshold.png", gradient_abs, metrics["zero_threshold"])
