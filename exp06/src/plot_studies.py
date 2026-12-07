@@ -141,3 +141,21 @@ def tolerance_stops(path, history, cases):
     ax.set(yscale="log", xlabel="FISTA iteration", ylabel=r"$\|G_\alpha(w_k)\|_2$")
     ax.legend(loc="upper right")
     save(fig, path)
+
+
+def zero_threshold(path, gradient_abs, metrics):
+    fig, ax = plt.subplots(figsize=(8.2, 3.45))
+    features = np.arange(1, len(gradient_abs) + 1)
+    sns.barplot(x=features, y=gradient_abs, native_scale=True, color=BLUE, errorbar=None, width=0.83, ax=ax)
+    threshold = metrics["lambda_threshold"]
+    used = metrics["lambda_used"]
+    ax.axhline(threshold, color=RED, linestyle="--", linewidth=1.4, label=rf"$\lambda_0$ = {threshold:.4f}")
+    ax.axhline(used, color=GRAY, linestyle=":", linewidth=1.4, label=rf"$2\lambda_0$ = {used:.4f}")
+    ax.set(
+        xlabel="Feature (1-based)",
+        ylabel=r"$|[A^\mathsf{T}b/m]_i|$",
+        ylim=(0, 1.17 * used),
+        xticks=[1, 5, 10, 15, 20, 25, 30, 35, 40],
+    )
+    ax.legend(loc="center right", bbox_to_anchor=(1, 0.66))
+    save(fig, path)
