@@ -120,3 +120,24 @@ def regularization_tradeoff(path, cases):
         ax.set(xlabel=r"Regularization $\lambda$", ylabel=label, title=title, xticks=lambdas)
     axes[0].yaxis.set_major_locator(MaxNLocator(integer=True))
     save(fig, path)
+
+
+def tolerance_stops(path, history, cases):
+    fig, ax = plt.subplots(figsize=(7.4, 3.35))
+    k, _, mapping = np.asarray(history).T
+    sns.lineplot(x=k, y=np.maximum(mapping, FLOOR), color=BLUE, linewidth=1.8, ax=ax)
+    for row, color in zip(cases, (RED, BLUE)):
+        exponent = int(np.log10(row["tolerance"]))
+        ax.axhline(row["tolerance"], color=color, linewidth=0.9, linestyle=":")
+        sns.scatterplot(
+            x=[row["iterations"]],
+            y=[max(row["mapping_norm"], FLOOR)],
+            ax=ax,
+            color=color,
+            s=62,
+            zorder=4,
+            label=rf"$10^{{{exponent}}}$ stop (k={row['iterations']})",
+        )
+    ax.set(yscale="log", xlabel="FISTA iteration", ylabel=r"$\|G_\alpha(w_k)\|_2$")
+    ax.legend(loc="upper right")
+    save(fig, path)
