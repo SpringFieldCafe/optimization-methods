@@ -14,3 +14,4 @@ from plot_studies import save_figures
 
 SEED = 202606
 N_SAMPLES = 120
+N_FEATURES = 40
