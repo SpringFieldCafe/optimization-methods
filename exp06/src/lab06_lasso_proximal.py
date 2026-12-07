@@ -13,3 +13,4 @@ from scipy.optimize import minimize
 from plot_studies import save_figures
 
 SEED = 202606
+N_SAMPLES = 120
