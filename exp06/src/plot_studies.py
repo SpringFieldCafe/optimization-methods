@@ -74,3 +74,26 @@ def threshold_curve(path, example):
     ax.set(xlabel=r"Input $v$", ylabel=r"$S_{0.5}(v)$", xlim=(-2.35, 2.35))
     ax.legend(loc="upper left")
     save(fig, path)
+
+
+def fista_changes(path, history, increase_threshold):
+    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    k, obj, _ = np.asarray(history).T
+    change = np.diff(obj)
+    rises = change > increase_threshold
+    sns.lineplot(x=k[1:], y=change, color=BLUE, linewidth=1.5, ax=ax)
+    if rises.any():
+        sns.scatterplot(
+            x=k[1:][rises],
+            y=change[rises],
+            color=RED,
+            s=24,
+            label=rf"$\Delta F>10^{{-13}}$ ({rises.sum()} steps)",
+            ax=ax,
+            zorder=4,
+        )
+    ax.axhline(0, color=GRAY, linewidth=0.7)
+    ax.set(xlabel="Iteration", ylabel=r"$F(w_k)-F(w_{k-1})$")
+    ax.set_yscale("symlog", linthresh=increase_threshold)
+    ax.set_yticks([-1e-1, -1e-5, -1e-9, 0, 1e-9, 1e-6, 1e-3])
+    save(fig, path)
