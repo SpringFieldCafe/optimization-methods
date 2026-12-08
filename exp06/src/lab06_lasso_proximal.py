@@ -50,3 +50,8 @@ def fista_momentum(new_w, old_w, t):
     """使用本轮旧动量和前后两次迭代构造外推点。"""
     new_t = (1.0 + (1.0 + 4.0 * t * t) ** 0.5) / 2.0
     return new_w + ((t - 1.0) / new_t) * (new_w - old_w), new_t
+
+
+def objective(w, a, b, lam):
+    residual = a @ w - b
+    return float(residual @ residual / (2.0 * len(b)) + lam * np.sum(np.abs(w)))
