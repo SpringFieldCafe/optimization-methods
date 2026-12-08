@@ -60,3 +60,12 @@ def objective(w, a, b, lam):
 def proximal_mapping(w, a, b, lam, alpha):
     grad = a.T @ (a @ w - b) / len(b)
     return (w - proximal_update(w, grad, alpha, lam)) / alpha
+
+
+def kkt_components(w, a, b, lam):
+    """分别计算活跃坐标的站点误差和零坐标的边界违例。"""
+    grad = a.T @ (a @ w - b) / len(b)
+    active = np.abs(w) > 1e-7
+    active_error = np.max(np.abs(grad[active] + lam * np.sign(w[active]))) if np.any(active) else 0.0
+    inactive_error = np.max(np.maximum(np.abs(grad[~active]) - lam, 0.0)) if np.any(~active) else 0.0
+    return float(active_error), float(inactive_error)
