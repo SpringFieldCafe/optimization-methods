@@ -137,3 +137,34 @@ def qp_reference(a, b, lam):
 
 def support(w):
     return np.flatnonzero(np.abs(w) > SUPPORT_THRESHOLD).tolist()
+
+
+def compare_parameters(a, b, truth, baseline, reference_obj):
+    regularization_cases = []
+    for lam in REGULARIZATION_COMPARISONS:
+        if lam == REGULARIZATION:
+            w, history = baseline
+        else:
+            w, history, _ = solve(a, b, lam, "fista")
+        row = {
+            "lambda": lam,
+            "iterations": len(history) - 1,
+            "nonzero_coefficients": len(support(w)),
+            "training_rmse": float(np.sqrt(np.mean((a @ w - b) ** 2))),
+            "coefficient_error_l2": float(np.linalg.norm(w - truth)),
+            "kkt_residual": kkt_residual(w, a, b, lam),
+        }
+        regularization_cases.append((row, w, history))
+
+    w_loose, h_loose, _ = solve(a, b, REGULARIZATION, "fista", tol=1e-4)
+    w_tight, h_tight = baseline
+    tolerance_cases = []
+    for tol, w, history in ((1e-4, w_loose, h_loose), (TOL, w_tight, h_tight)):
+        row = {
+            "tolerance": tol,
+            "iterations": len(history) - 1,
+            "mapping_norm": history[-1][2],
+            "objective_gap_abs": abs(history[-1][1] - reference_obj),
+        }
+        tolerance_cases.append((row, w, history))
+    return regularization_cases, tolerance_cases
