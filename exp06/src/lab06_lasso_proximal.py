@@ -44,3 +44,9 @@ def soft_threshold(v, threshold):
 def proximal_update(point, gradient, alpha, lam):
     """对平方损失做梯度步，再以 alpha * lam 为阈值。"""
     return soft_threshold(point - alpha * gradient, alpha * lam)
+
+
+def fista_momentum(new_w, old_w, t):
+    """使用本轮旧动量和前后两次迭代构造外推点。"""
+    new_t = (1.0 + (1.0 + 4.0 * t * t) ** 0.5) / 2.0
+    return new_w + ((t - 1.0) / new_t) * (new_w - old_w), new_t
