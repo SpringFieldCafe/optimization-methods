@@ -39,3 +39,8 @@ def make_data():
 def soft_threshold(v, threshold):
     """逐坐标向零收缩，阈值内与阈值端点返回精确零。"""
     return np.sign(v) * np.maximum(np.abs(v) - threshold, 0.0)
+
+
+def proximal_update(point, gradient, alpha, lam):
+    """对平方损失做梯度步，再以 alpha * lam 为阈值。"""
+    return soft_threshold(point - alpha * gradient, alpha * lam)
