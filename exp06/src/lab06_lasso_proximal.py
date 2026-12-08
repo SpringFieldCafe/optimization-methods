@@ -168,3 +168,39 @@ def compare_parameters(a, b, truth, baseline, reference_obj):
         }
         tolerance_cases.append((row, w, history))
     return regularization_cases, tolerance_cases
+
+
+def zero_threshold_study(a, b):
+    gradient_abs = np.abs(a.T @ b / len(b))
+    threshold = float(gradient_abs.max())
+    lam = 2.0 * threshold
+    zero = np.zeros(a.shape[1])
+    results = {}
+    coefficients = {}
+    histories = {}
+    for method in ("ista", "fista"):
+        w, history, _ = solve(a, b, lam, method)
+        residual = kkt_residual(w, a, b, lam)
+        if len(history) != 1 or np.any(w) or history[-1][2] != 0.0 or residual != 0.0:
+            raise RuntimeError(f"{method} 未在零初值处通过零解核验")
+        results[method] = {
+            "iterations": len(history) - 1,
+            "nonzero_coefficients": len(support(w)),
+            "mapping_norm": history[-1][2],
+            "kkt_residual": residual,
+            "objective": history[-1][1],
+        }
+        coefficients[method] = w
+        histories[method] = history
+    boundary = [
+        {
+            "threshold_multiple": factor,
+            "lambda": factor * threshold,
+            "zero_kkt_residual": kkt_residual(zero, a, b, factor * threshold),
+        }
+        for factor in (0.99, 1.0, 2.0)
+    ]
+    if boundary[0]["zero_kkt_residual"] <= 0 or boundary[1]["zero_kkt_residual"] > 1e-12:
+        raise RuntimeError("零向量在临界正则值两侧的 KKT 核验失败")
+    metrics = {"lambda_threshold": threshold, "lambda_used": lam, "boundary": boundary, "methods": results}
+    return metrics, gradient_abs, coefficients, histories
