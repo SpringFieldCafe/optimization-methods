@@ -133,3 +133,7 @@ def qp_reference(a, b, lam):
     if not result.success:
         raise RuntimeError(f"Lasso 等价二次规划参照失败：{result.message}")
     return result.x[:n] - result.x[n:], result
+
+
+def support(w):
+    return np.flatnonzero(np.abs(w) > SUPPORT_THRESHOLD).tolist()
