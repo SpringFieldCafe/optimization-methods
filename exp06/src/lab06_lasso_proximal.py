@@ -34,3 +34,8 @@ def make_data():
     truth[[0, 4, 9, 15, 24, 31]] = [2.0, -1.7, 1.4, -1.1, 0.8, -0.6]
     b = a @ truth + 0.08 * rng.normal(size=N_SAMPLES)
     return a, b, truth
+
+
+def soft_threshold(v, threshold):
+    """逐坐标向零收缩，阈值内与阈值端点返回精确零。"""
+    return np.sign(v) * np.maximum(np.abs(v) - threshold, 0.0)
