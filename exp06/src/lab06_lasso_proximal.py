@@ -204,3 +204,11 @@ def zero_threshold_study(a, b):
         raise RuntimeError("零向量在临界正则值两侧的 KKT 核验失败")
     metrics = {"lambda_threshold": threshold, "lambda_used": lam, "boundary": boundary, "methods": results}
     return metrics, gradient_abs, coefficients, histories
+
+
+def write_history(path, histories):
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["method", "iteration", "objective", "proximal_gradient_mapping_norm"])
+        for name, history in histories.items():
+            writer.writerows((name, *row) for row in history)
