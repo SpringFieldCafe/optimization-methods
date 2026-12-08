@@ -103,3 +103,33 @@ def solve(a, b, lam, method, step_factor=1.0, tol=TOL):
             extrapolated, t = fista_momentum(new_w, w, t)
         w = new_w
     raise RuntimeError(f"{method} 未在迭代上限内满足近端梯度映射容差")
+
+
+def qp_reference(a, b, lam):
+    """用 w=u-v、u>=0、v>=0 将 Lasso 写成光滑凸二次规划。
+
+    目标 = ||A(u-v)-b||²/(2m)+lambda*sum(u+v)。最优解可取
+    u_i v_i=0，因此该问题与 Lasso 等价。普通光滑求解器只接收这个
+    光滑重写后的问题，绝不直接接收含 abs(w) 的原目标。
+    """
+    n = a.shape[1]
+
+    def fun(split):
+        residual = a @ (split[:n] - split[n:]) - b
+        return float(residual @ residual / (2.0 * len(b)) + lam * split.sum())
+
+    def jac(split):
+        grad = a.T @ (a @ (split[:n] - split[n:]) - b) / len(b)
+        return np.concatenate([grad + lam, -grad + lam])
+
+    result = minimize(
+        fun,
+        np.zeros(2 * n),
+        jac=jac,
+        method="SLSQP",
+        bounds=[(0.0, None)] * (2 * n),
+        options={"ftol": 1e-13, "maxiter": 3000},
+    )
+    if not result.success:
+        raise RuntimeError(f"Lasso 等价二次规划参照失败：{result.message}")
+    return result.x[:n] - result.x[n:], result
