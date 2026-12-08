@@ -73,3 +73,33 @@ def kkt_components(w, a, b, lam):
 
 def kkt_residual(w, a, b, lam):
     return max(kkt_components(w, a, b, lam))
+
+
+def solve(a, b, lam, method, step_factor=1.0, tol=TOL):
+    """ISTA 在当前点求梯度，FISTA 在外推点求梯度。
+
+    FISTA 采用经典 t 更新，不强制目标逐轮下降；停止判断总是在实际解 w 上计算。
+    步长 alpha<=1/L，其中 L=||A||_2²/m，对应目标中的平均平方损失。
+    """
+    if method not in ("ista", "fista"):
+        raise ValueError("method 应为 ista 或 fista")
+    if not 0 < step_factor <= 1:
+        raise ValueError("step_factor 应处于 (0,1]，以满足本实验的步长条件")
+    lip = float(np.linalg.norm(a, 2) ** 2 / len(b))
+    alpha = step_factor / lip
+    w = np.zeros(a.shape[1])
+    extrapolated = w.copy()
+    t = 1.0
+    history = []
+    for iteration in range(MAX_ITER + 1):
+        mapping_norm = float(np.linalg.norm(proximal_mapping(w, a, b, lam, alpha)))
+        history.append((iteration, objective(w, a, b, lam), mapping_norm))
+        if mapping_norm <= tol:
+            return w, history, lip
+        point = w if method == "ista" else extrapolated
+        grad = a.T @ (a @ point - b) / len(b)
+        new_w = proximal_update(point, grad, alpha, lam)
+        if method == "fista":
+            extrapolated, t = fista_momentum(new_w, w, t)
+        w = new_w
+    raise RuntimeError(f"{method} 未在迭代上限内满足近端梯度映射容差")
