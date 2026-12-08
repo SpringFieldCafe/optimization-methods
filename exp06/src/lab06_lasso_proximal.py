@@ -69,3 +69,7 @@ def kkt_components(w, a, b, lam):
     active_error = np.max(np.abs(grad[active] + lam * np.sign(w[active]))) if np.any(active) else 0.0
     inactive_error = np.max(np.maximum(np.abs(grad[~active]) - lam, 0.0)) if np.any(~active) else 0.0
     return float(active_error), float(inactive_error)
+
+
+def kkt_residual(w, a, b, lam):
+    return max(kkt_components(w, a, b, lam))
