@@ -55,3 +55,8 @@ def fista_momentum(new_w, old_w, t):
 def objective(w, a, b, lam):
     residual = a @ w - b
     return float(residual @ residual / (2.0 * len(b)) + lam * np.sum(np.abs(w)))
+
+
+def proximal_mapping(w, a, b, lam, alpha):
+    grad = a.T @ (a @ w - b) / len(b)
+    return (w - proximal_update(w, grad, alpha, lam)) / alpha
