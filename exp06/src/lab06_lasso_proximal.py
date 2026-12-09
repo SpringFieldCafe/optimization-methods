@@ -339,3 +339,11 @@ def run(output_dir=None):
     write_metrics(zero_dir / "metrics.json", zero)
     save_figures(output_dir, traces, truth, wf, gradient_abs, metrics)
     return metrics
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=None)
+    args = parser.parse_args()
+    summary = run(args.output_dir)
+    print(f"ISTA {summary['ista_iterations']} 轮，FISTA {summary['fista_iterations']} 轮。数值核验通过。")
