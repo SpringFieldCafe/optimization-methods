@@ -234,3 +234,108 @@ def write_cases(parent, parameter, cases):
         write_history(folder / "history.csv", {"fista": history})
         write_coefficients(folder / "coefficients.csv", {"fista": w})
         write_metrics(folder / "metrics.json", row)
+
+
+def run(output_dir=None):
+    if output_dir is None:
+        output_dir = Path(__file__).resolve().parent.parent / "results" / "lab06"
+    output_dir = Path(output_dir)
+    a, b, truth = make_data()
+    wi, hi, lip = solve(a, b, REGULARIZATION, "ista")
+    wf, hf, _ = solve(a, b, REGULARIZATION, "fista")
+    wr, reference = qp_reference(a, b, REGULARIZATION)
+    reference_obj = objective(wr, a, b, REGULARIZATION)
+    regularization_cases, tolerance_cases = compare_parameters(a, b, truth, (wf, hf), reference_obj)
+    zero, gradient_abs, zero_coefficients, zero_histories = zero_threshold_study(a, b)
+    soft_example = soft_threshold(np.array(THRESHOLD_EXAMPLE), 0.5)
+    if not np.allclose(soft_example, [-1.5, 0.0, 0.0, 0.2, 1.5], rtol=0, atol=1e-15) or np.any(
+        soft_threshold(np.array([-0.5, 0.5]), 0.5)
+    ):
+        raise RuntimeError("软阈值手算或端点核验失败")
+
+    traces = {"ista": hi, "fista": hf}
+    coefficients = {"truth": truth, "ista": wi, "fista": wf, "qp_reference": wr}
+    kkt = {}
+    for name in ("ista", "fista", "qp_reference"):
+        active, inactive = kkt_components(coefficients[name], a, b, REGULARIZATION)
+        kkt[name] = {"active_equation": active, "zero_inequality": inactive}
+    increases = {
+        method: int(np.count_nonzero(np.diff(np.asarray(history)[:, 1]) > INCREASE_THRESHOLD))
+        for method, history in traces.items()
+    }
+    supports = {name: support(w) for name, w in coefficients.items()}
+    metrics = {
+        "lab": "06",
+        "seed": SEED,
+        "samples": N_SAMPLES,
+        "features": N_FEATURES,
+        "data_source": "offline correlated synthetic sparse regression data",
+        "lambda": REGULARIZATION,
+        "L": lip,
+        "step_size": 1.0 / lip,
+        "mapping_tolerance": TOL,
+        "max_iterations": MAX_ITER,
+        "ista_iterations": len(hi) - 1,
+        "fista_iterations": len(hf) - 1,
+        "ista_objective": hi[-1][1],
+        "fista_objective": hf[-1][1],
+        "qp_reference_objective": reference_obj,
+        "qp_reference_iterations": int(reference.nit),
+        "qp_reference_success": bool(reference.success),
+        "qp_reference_status": int(reference.status),
+        "qp_reference_message": str(reference.message),
+        "ista_objective_gap_abs": abs(hi[-1][1] - reference_obj),
+        "fista_objective_gap_abs": abs(hf[-1][1] - reference_obj),
+        "ista_mapping_norm": hi[-1][2],
+        "fista_mapping_norm": hf[-1][2],
+        "ista_kkt_residual": max(kkt["ista"].values()),
+        "fista_kkt_residual": max(kkt["fista"].values()),
+        "reference_kkt_residual": max(kkt["qp_reference"].values()),
+        "kkt_components": kkt,
+        "ista_reference_distance_l2": float(np.linalg.norm(wi - wr)),
+        "coefficient_difference_l2": float(np.linalg.norm(wf - wr)),
+        "ista_fista_distance_l2": float(np.linalg.norm(wi - wf)),
+        "support_threshold": SUPPORT_THRESHOLD,
+        "support_0_based": supports,
+        "nonzero_coefficients": len(supports["fista"]),
+        "true_nonzero_coefficients": len(supports["truth"]),
+        "increase_threshold": INCREASE_THRESHOLD,
+        "ista_objective_increases": increases["ista"],
+        "fista_objective_increases": increases["fista"],
+        "soft_threshold_example": {
+            "threshold": 0.5,
+            "input": THRESHOLD_EXAMPLE,
+            "output": soft_example.tolist(),
+        },
+        "coefficients": wf.tolist(),
+        "regularization_comparisons": [row for row, _, _ in regularization_cases],
+        "tolerance_comparisons": [row for row, _, _ in tolerance_cases],
+        "zero_threshold": zero,
+    }
+    if not (
+        metrics["ista_objective_gap_abs"] < 1e-8
+        and metrics["fista_objective_gap_abs"] < 1e-8
+        and hi[-1][2] < 1e-7
+        and hf[-1][2] < 1e-7
+        and metrics["ista_kkt_residual"] < 1e-7
+        and metrics["fista_kkt_residual"] < 1e-7
+        and metrics["reference_kkt_residual"] < 2e-6
+        and increases["ista"] == 0
+        and metrics["coefficient_difference_l2"] < 1e-4
+    ):
+        raise RuntimeError("实验 06 的近端最优性或等价二次规划一致性验证失败")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_history(output_dir / "history.csv", traces)
+    np.savetxt(output_dir / "data.csv", np.column_stack([a, b]), delimiter=",")
+    write_coefficients(output_dir / "coefficients.csv", coefficients)
+    write_metrics(output_dir / "metrics.json", metrics)
+    write_cases(output_dir / "regularization", "lambda", regularization_cases)
+    write_cases(output_dir / "tolerance", "tolerance", tolerance_cases)
+    zero_dir = output_dir / "zero_threshold"
+    zero_dir.mkdir(exist_ok=True)
+    write_history(zero_dir / "history.csv", zero_histories)
+    write_coefficients(zero_dir / "coefficients.csv", zero_coefficients)
+    write_metrics(zero_dir / "metrics.json", zero)
+    save_figures(output_dir, traces, truth, wf, gradient_abs, metrics)
+    return metrics
