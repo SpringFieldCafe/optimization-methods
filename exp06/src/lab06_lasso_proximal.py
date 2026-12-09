@@ -219,3 +219,9 @@ def write_coefficients(path, columns):
         writer = csv.writer(handle)
         writer.writerow(["feature", *columns])
         writer.writerows(zip(range(1, N_FEATURES + 1), *columns.values()))
+
+
+def write_metrics(path, metrics):
+    path.write_text(
+        json.dumps(metrics, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
