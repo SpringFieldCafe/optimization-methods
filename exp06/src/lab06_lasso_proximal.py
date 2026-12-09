@@ -212,3 +212,10 @@ def write_history(path, histories):
         writer.writerow(["method", "iteration", "objective", "proximal_gradient_mapping_norm"])
         for name, history in histories.items():
             writer.writerows((name, *row) for row in history)
+
+
+def write_coefficients(path, columns):
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["feature", *columns])
+        writer.writerows(zip(range(1, N_FEATURES + 1), *columns.values()))
