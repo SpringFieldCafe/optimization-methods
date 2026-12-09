@@ -225,3 +225,12 @@ def write_metrics(path, metrics):
     path.write_text(
         json.dumps(metrics, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
+
+
+def write_cases(parent, parameter, cases):
+    for row, w, history in cases:
+        folder = parent / f"{parameter}_{row[parameter]:g}"
+        folder.mkdir(parents=True, exist_ok=True)
+        write_history(folder / "history.csv", {"fista": history})
+        write_coefficients(folder / "coefficients.csv", {"fista": w})
+        write_metrics(folder / "metrics.json", row)
