@@ -1,0 +1,8 @@
+{
+  "lambda": 0.25,
+  "iterations": 185,
+  "nonzero_coefficients": 6,
+  "training_rmse": 0.6966128713179799,
+  "coefficient_error_l2": 0.77539473123012,
+  "kkt_residual": 5.7609518822054895e-09
+}
