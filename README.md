@@ -272,6 +272,15 @@ python -X utf8 -B src/lab06_lasso_proximal.py
 
 FISTA 的正则参数从 0.02 增至 0.08 和 0.25 时，非零系数数目分别为 8、6、6，训练均方根误差分别为 0.0951、0.2349、0.6966。固定正则参数为 0.08，将映射容差从 $10^{-4}$ 收紧到 $10^{-8}$，迭代数从 85 增至 190。零解阈值为 1.627210705，取其两倍时两种算法均在第 0 轮通过停止检查。
 
+### 保存结果
+
+| 保存结果 | 内容 |
+| --- | --- |
+| [基准三联图](exp06/results/lab06/figure.png) · [基准指标](exp06/results/lab06/metrics.json) | 目标差、近端梯度映射、系数恢复与 KKT 核验 |
+| [原始迭代记录](exp06/results/lab06/history.csv) · [合成数据](exp06/results/lab06/data.csv) · [系数](exp06/results/lab06/coefficients.csv) | 两法逐轮的目标和映射范数、原始样本、真实及估计系数 |
+| [正则化对照](exp06/results/lab06/regularization/) · [容差对照](exp06/results/lab06/tolerance/) · [零解核验](exp06/results/lab06/zero_threshold/) | 分组保存各参数的迭代记录、系数和指标 |
+| [补充图](exp06/results/lab06/figures/) | 软阈值、FISTA 目标变化、正则化、容差与零解阈值 |
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
