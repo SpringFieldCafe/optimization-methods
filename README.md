@@ -242,6 +242,10 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 | [参数轨迹](exp05/results/studies/parameter_history.csv) · [线搜索](exp05/results/studies/line_search.csv) · [正则化对照](exp05/results/studies/regularization.csv) · [训练预测](exp05/results/studies/training_predictions.csv) | 参数、Armijo 步长、正则化指标和逐样本预测 |
 | [运行汇总](exp05/results/studies/summary.json) · [数值检查](exp05/results/studies/self_checks.csv) · [补充图](exp05/results/studies/figures/) | 运行参数、23 项检查和 9 张补充图 |
 
+## 实验六
+
+在同一组 120 个合成样本、40 个相关特征上比较 ISTA 与 FISTA。随机种子为 `202606`，真实系数中有 6 个非零项。两种方法均从零向量出发，步长为 $1/L$，其中 $L=\|A\|_2^2/120$。程序用变量分裂二次规划求参照解，并用近端梯度映射和逐坐标 KKT 条件核验结果。
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
