@@ -246,6 +246,21 @@ conda run --no-capture-output -n pg python -X utf8 -B src/run_studies.py
 
 在同一组 120 个合成样本、40 个相关特征上比较 ISTA 与 FISTA。随机种子为 `202606`，真实系数中有 6 个非零项。两种方法均从零向量出发，步长为 $1/L$，其中 $L=\|A\|_2^2/120$。程序用变量分裂二次规划求参照解，并用近端梯度映射和逐坐标 KKT 条件核验结果。
 
+### 运行方法
+
+使用 Python 3.10 或更高版本，依赖范围见 [requirements.txt](exp06/requirements.txt)。在仓库根目录运行以下命令。
+
+```bash
+cd exp06
+python -m pip install --index-url https://mirror.nju.edu.cn/pypi/web/simple -r requirements.txt
+python -X utf8 -B src/check_progress.py --labs 06
+python -X utf8 -B src/lab06_lasso_proximal.py
+```
+
+已有依赖时可跳过安装。`check_progress.py` 只检查语法和填空进度。`lab06_lasso_proximal.py` 生成数据、运行基准与全部对照，并调用 `plot_studies.py` 绘图。默认输出目录为 `results/lab06/`，可用 `--output-dir` 指定其他位置。
+
+已保存结果使用 Python 3.10.20、NumPy 2.2.6、SciPy 1.15.2、Matplotlib 3.10.8 和 Seaborn 0.13.2。
+
 ## 许可证
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)。
