@@ -1,0 +1,68 @@
+{
+  "lab": "05",
+  "seed": 202605,
+  "samples": 350,
+  "features": 6,
+  "data_source": "offline synthetic Bernoulli teaching data",
+  "lambda": 0.08,
+  "regularized_intercept": true,
+  "global_gradient_L": 6.544244280295294,
+  "newton_iterations": 4,
+  "gradient_iterations": 1012,
+  "newton_objective": 0.5749698861419409,
+  "gradient_objective": 0.5749698861419413,
+  "objective_difference": 4.440892098500626e-16,
+  "parameter_difference_l2": 1.1363488765788163e-07,
+  "newton_gradient_norm": 6.365625761140965e-10,
+  "gradient_method_gradient_norm": 9.906407943279609e-09,
+  "minimum_hessian_eigenvalue": 0.08717324055436153,
+  "newton_backtracks": 0,
+  "finite_difference_gradient_max_error": 1.69029512608887e-10,
+  "training_accuracy": 0.6942857142857143,
+  "parameters": [
+    0.43030831502721784,
+    -0.09913797318854203,
+    0.2227187054822352,
+    -0.29558826176531283,
+    0.2807592510345041,
+    0.14595189373295156,
+    -0.12448808702504392
+  ],
+  "regularization_comparisons": [
+    {
+      "lambda": 0.02,
+      "iterations": 5,
+      "parameter_norm": 0.9519961502147999,
+      "training_accuracy": 0.7028571428571428,
+      "gradient_norm": 6.373934482485525e-16
+    },
+    {
+      "lambda": 0.08,
+      "iterations": 4,
+      "parameter_norm": 0.6690251281614634,
+      "training_accuracy": 0.6942857142857143,
+      "gradient_norm": 6.365625761140965e-10
+    },
+    {
+      "lambda": 0.3,
+      "iterations": 4,
+      "parameter_norm": 0.39568869639240445,
+      "training_accuracy": 0.6771428571428572,
+      "gradient_norm": 9.964247104939178e-13
+    }
+  ],
+  "initialization_comparisons": [
+    {
+      "initial_parameter_value": 0.0,
+      "iterations": 4,
+      "backtracks": 0,
+      "final_objective": 0.5749698861419409
+    },
+    {
+      "initial_parameter_value": 5.0,
+      "iterations": 11,
+      "backtracks": 5,
+      "final_objective": 0.5749698861419408
+    }
+  ]
+}
