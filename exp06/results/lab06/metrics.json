@@ -1,0 +1,221 @@
+{
+  "lab": "06",
+  "seed": 202606,
+  "samples": 120,
+  "features": 40,
+  "data_source": "offline correlated synthetic sparse regression data",
+  "lambda": 0.08,
+  "L": 5.73299745904363,
+  "step_size": 0.17442882316693342,
+  "mapping_tolerance": 1e-08,
+  "max_iterations": 30000,
+  "ista_iterations": 212,
+  "fista_iterations": 190,
+  "ista_objective": 0.5892657487634401,
+  "fista_objective": 0.5892657487634401,
+  "qp_reference_objective": 0.589265748763443,
+  "qp_reference_iterations": 17,
+  "qp_reference_success": true,
+  "qp_reference_status": 0,
+  "qp_reference_message": "Optimization terminated successfully",
+  "ista_objective_gap_abs": 2.886579864025407e-15,
+  "fista_objective_gap_abs": 2.886579864025407e-15,
+  "ista_mapping_norm": 9.82117139313316e-09,
+  "fista_mapping_norm": 7.665004553101697e-09,
+  "ista_kkt_residual": 5.7939924524852415e-09,
+  "fista_kkt_residual": 4.4415092576022275e-09,
+  "reference_kkt_residual": 4.067813882957516e-08,
+  "kkt_components": {
+    "ista": {
+      "active_equation": 5.7939924524852415e-09,
+      "zero_inequality": 0.0
+    },
+    "fista": {
+      "active_equation": 4.4415092576022275e-09,
+      "zero_inequality": 0.0
+    },
+    "qp_reference": {
+      "active_equation": 4.067813882957516e-08,
+      "zero_inequality": 0.0
+    }
+  },
+  "ista_reference_distance_l2": 7.351655497701017e-08,
+  "coefficient_difference_l2": 8.945438011728729e-08,
+  "ista_fista_distance_l2": 2.4411926785719392e-08,
+  "support_threshold": 1e-06,
+  "support_0_based": {
+    "truth": [
+      0,
+      4,
+      9,
+      15,
+      24,
+      31
+    ],
+    "ista": [
+      0,
+      4,
+      9,
+      15,
+      24,
+      31
+    ],
+    "fista": [
+      0,
+      4,
+      9,
+      15,
+      24,
+      31
+    ],
+    "qp_reference": [
+      0,
+      4,
+      9,
+      15,
+      24,
+      31
+    ]
+  },
+  "nonzero_coefficients": 6,
+  "true_nonzero_coefficients": 6,
+  "increase_threshold": 1e-13,
+  "ista_objective_increases": 0,
+  "fista_objective_increases": 49,
+  "soft_threshold_example": {
+    "threshold": 0.5,
+    "input": [
+      -2.0,
+      -0.4,
+      0.0,
+      0.7,
+      2.0
+    ],
+    "output": [
+      -1.5,
+      -0.0,
+      0.0,
+      0.19999999999999996,
+      1.5
+    ]
+  },
+  "coefficients": [
+    1.9091480783836152,
+    0.0,
+    0.0,
+    -0.0,
+    -1.5836916256379792,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.2942060573865442,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -0.0,
+    -1.003187743917414,
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7327769757305099,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -0.0,
+    -0.49809111695276953,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+  ],
+  "regularization_comparisons": [
+    {
+      "lambda": 0.02,
+      "iterations": 303,
+      "nonzero_coefficients": 8,
+      "training_rmse": 0.09512994135622986,
+      "coefficient_error_l2": 0.05505291750152269,
+      "kkt_residual": 6.08666557086468e-09
+    },
+    {
+      "lambda": 0.08,
+      "iterations": 190,
+      "nonzero_coefficients": 6,
+      "training_rmse": 0.23485153149482949,
+      "coefficient_error_l2": 0.23927188774591898,
+      "kkt_residual": 4.4415092576022275e-09
+    },
+    {
+      "lambda": 0.25,
+      "iterations": 185,
+      "nonzero_coefficients": 6,
+      "training_rmse": 0.6966128713179799,
+      "coefficient_error_l2": 0.77539473123012,
+      "kkt_residual": 5.7609518822054895e-09
+    }
+  ],
+  "tolerance_comparisons": [
+    {
+      "tolerance": 0.0001,
+      "iterations": 85,
+      "mapping_norm": 8.012831563390802e-05,
+      "objective_gap_abs": 4.184227520021011e-09
+    },
+    {
+      "tolerance": 1e-08,
+      "iterations": 190,
+      "mapping_norm": 7.665004553101697e-09,
+      "objective_gap_abs": 2.886579864025407e-15
+    }
+  ],
+  "zero_threshold": {
+    "lambda_threshold": 1.627210705091202,
+    "lambda_used": 3.254421410182404,
+    "boundary": [
+      {
+        "threshold_multiple": 0.99,
+        "lambda": 1.61093859804029,
+        "zero_kkt_residual": 0.016272107050911977
+      },
+      {
+        "threshold_multiple": 1.0,
+        "lambda": 1.627210705091202,
+        "zero_kkt_residual": 0.0
+      },
+      {
+        "threshold_multiple": 2.0,
+        "lambda": 3.254421410182404,
+        "zero_kkt_residual": 0.0
+      }
+    ],
+    "methods": {
+      "ista": {
+        "iterations": 0,
+        "nonzero_coefficients": 0,
+        "mapping_norm": 0.0,
+        "kkt_residual": 0.0,
+        "objective": 4.287387612577267
+      },
+      "fista": {
+        "iterations": 0,
+        "nonzero_coefficients": 0,
+        "mapping_norm": 0.0,
+        "kkt_residual": 0.0,
+        "objective": 4.287387612577267
+      }
+    }
+  }
+}

@@ -1,0 +1,845 @@
+{
+  "experiment": "lab04",
+  "versions": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "matplotlib": "3.10.8"
+  },
+  "parameters": {
+    "seed": 202604,
+    "asset_count": 8,
+    "initial_weight": 0.125,
+    "default_gamma": 3.0,
+    "risk_levels": [
+      0.5,
+      3.0,
+      12.0
+    ],
+    "step_factors": [
+      0.2,
+      1.0
+    ],
+    "mapping_tolerance": 1e-09,
+    "iteration_limit": 20000,
+    "positive_weight_cutoff": 1e-06,
+    "kkt_active_cutoff": 1e-08,
+    "return_bounds": [
+      0.03,
+      0.15
+    ],
+    "covariance_scale": 0.04,
+    "diagonal_addition": 0.25
+  },
+  "model": {
+    "covariance_eigenvalues": [
+      0.01000470248372845,
+      0.013088098440050181,
+      0.021672720092316092,
+      0.02951964895682935,
+      0.03988053677502133,
+      0.057567482720163723,
+      0.07573733975543528,
+      0.1328443511144662
+    ],
+    "covariance_condition": 13.278191063704588,
+    "default_hessian_minimum": 0.03001410745118535,
+    "default_hessian_maximum": 0.3985330533433986
+  },
+  "projection": {
+    "input": [
+      0.2,
+      -0.4,
+      1.3
+    ],
+    "rows": [
+      {
+        "method": "Euclidean projection",
+        "weight_1": 0.0,
+        "weight_2": 0.0,
+        "weight_3": 1.0,
+        "squared_distance": 0.29000000000000004,
+        "sum_error": 0.0,
+        "nonnegative_error": 0.0
+      },
+      {
+        "method": "Clip and normalize",
+        "weight_1": 0.13333333333333333,
+        "weight_2": 0.0,
+        "weight_3": 0.8666666666666667,
+        "squared_distance": 0.35222222222222227,
+        "sum_error": 0.0,
+        "nonnegative_error": 0.0
+      }
+    ]
+  },
+  "baseline": {
+    "lab": "04",
+    "seed": 202604,
+    "data_source": "offline synthetic teaching data",
+    "gamma": 3.0,
+    "min_covariance_eigenvalue": 0.01000470248372845,
+    "max_covariance_eigenvalue": 0.1328443511144662,
+    "L": 0.3985330533433986,
+    "step_size": 2.509202164314194,
+    "iterations": 90,
+    "objective": -0.12830941784546415,
+    "reference_objective": -0.12830941784543437,
+    "objective_gap_abs": 2.9781732635569824e-14,
+    "weight_error_l2": 6.895829820564333e-07,
+    "projected_gradient_mapping_norm": 8.732885748030773e-10,
+    "kkt_residual": 7.270255925062585e-10,
+    "sum_constraint_error": 0.0,
+    "minimum_weight": 0.0,
+    "weights": [
+      0.01869985065010399,
+      0.019769947256365328,
+      0.0,
+      0.2028653569870395,
+      0.0,
+      0.3716765874813954,
+      0.16656510455845264,
+      0.22042315306664306
+    ],
+    "risk_comparisons": [
+      {
+        "gamma": 0.5,
+        "iterations": 47,
+        "synthetic_return": 0.14638429907699144,
+        "synthetic_variance": 0.018189199288403332,
+        "positive_weights": 3,
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.40419910036872364,
+          0.0,
+          0.5257987384480226,
+          0.0,
+          0.07000216118325386
+        ]
+      },
+      {
+        "gamma": 3.0,
+        "iterations": 90,
+        "synthetic_return": 0.1386108675445974,
+        "synthetic_variance": 0.006867633132755489,
+        "positive_weights": 6,
+        "weights": [
+          0.01869985065010399,
+          0.019769947256365328,
+          0.0,
+          0.2028653569870395,
+          0.0,
+          0.3716765874813954,
+          0.16656510455845264,
+          0.22042315306664306
+        ]
+      },
+      {
+        "gamma": 12.0,
+        "iterations": 164,
+        "synthetic_return": 0.12860079611632683,
+        "synthetic_variance": 0.0034450545659807765,
+        "positive_weights": 7,
+        "weights": [
+          0.09169457386832716,
+          0.09650441552505448,
+          0.0,
+          0.12453533903849082,
+          0.09169972320290823,
+          0.20601185775517142,
+          0.15009483662885978,
+          0.23945925398118803
+        ]
+      }
+    ],
+    "step_comparisons": [
+      {
+        "step_factor": 0.2,
+        "iterations": 482,
+        "final_mapping_norm": 9.816801158865369e-10
+      },
+      {
+        "step_factor": 1.0,
+        "iterations": 90,
+        "final_mapping_norm": 8.732885748030773e-10
+      }
+    ]
+  },
+  "baseline_checks": [
+    {
+      "metric": "Budget error",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "metric": "Negative weight",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "metric": "Mapping norm",
+      "value": 8.732885748030773e-10,
+      "limit": 1e-08
+    },
+    {
+      "metric": "KKT residual",
+      "value": 7.270255925062585e-10,
+      "limit": 1e-07
+    },
+    {
+      "metric": "Objective gap",
+      "value": 2.9781732635569824e-14,
+      "limit": 1e-08
+    },
+    {
+      "metric": "Weight L2 error",
+      "value": 6.895829820564333e-07,
+      "limit": 1e-05
+    }
+  ],
+  "kkt_multiplier": 0.11800796797514797,
+  "kkt_by_asset": [
+    {
+      "asset": 1,
+      "synthetic_return": 0.12404773149588404,
+      "pg_weight": 0.01869985065010399,
+      "reference_weight": 0.018699712980359814,
+      "weight_abs_error": 1.3766974417406264e-07,
+      "gradient": -0.11800796808664613,
+      "dual_slack": -1.114981579286578e-10,
+      "complementarity": 2.084998901027609e-12
+    },
+    {
+      "asset": 2,
+      "synthetic_return": 0.11195784906715027,
+      "pg_weight": 0.019769947256365328,
+      "reference_weight": 0.0197703013711261,
+      "weight_abs_error": 3.541147607713513e-07,
+      "gradient": -0.11800796759631631,
+      "dual_slack": 3.788316604858011e-10,
+      "complementarity": 7.489481946845585e-12
+    },
+    {
+      "asset": 3,
+      "synthetic_return": 0.03294445046921362,
+      "pg_weight": 0.0,
+      "reference_weight": 2.268941861854174e-17,
+      "weight_abs_error": 2.268941861854174e-17,
+      "gradient": -0.039369342107104376,
+      "dual_slack": 0.0786386258680436,
+      "complementarity": 0.0
+    },
+    {
+      "asset": 4,
+      "synthetic_return": 0.1497470192128791,
+      "pg_weight": 0.2028653569870395,
+      "reference_weight": 0.20286503751705875,
+      "weight_abs_error": 3.1946998074738886e-07,
+      "gradient": -0.11800796778738211,
+      "dual_slack": 1.8776585841706606e-10,
+      "complementarity": 3.809118789775602e-11
+    },
+    {
+      "asset": 5,
+      "synthetic_return": 0.08154982124471993,
+      "pg_weight": 0.0,
+      "reference_weight": 3.520668622460858e-17,
+      "weight_abs_error": 3.520668622460858e-17,
+      "gradient": -0.09352748577800264,
+      "dual_slack": 0.024480482197145326,
+      "complementarity": 0.0
+    },
+    {
+      "asset": 6,
+      "synthetic_return": 0.1451536150384043,
+      "pg_weight": 0.3716765874813954,
+      "reference_weight": 0.3716762403216347,
+      "weight_abs_error": 3.4715976071630905e-07,
+      "gradient": -0.11800796870217356,
+      "dual_slack": -7.270255925062585e-10,
+      "complementarity": 2.7021839123436574e-10
+    },
+    {
+      "asset": 7,
+      "synthetic_return": 0.11842178270210715,
+      "pg_weight": 0.16656510455845264,
+      "reference_weight": 0.16656526939985872,
+      "weight_abs_error": 1.6484140608064024e-07,
+      "gradient": -0.11800796789346918,
+      "dual_slack": 8.167878873255319e-11,
+      "complementarity": 1.3604835985445484e-11
+    },
+    {
+      "asset": 8,
+      "synthetic_return": 0.1362115225974744,
+      "pg_weight": 0.22042315306664306,
+      "reference_weight": 0.220423438409962,
+      "weight_abs_error": 2.853433189453636e-07,
+      "gradient": -0.11800796778490069,
+      "dual_slack": 1.9024727626604232e-10,
+      "complementarity": 4.193490449690178e-11
+    }
+  ],
+  "risk_cases": [
+    {
+      "gamma": 0.5,
+      "step_factor": 1.0,
+      "lipschitz": 0.0664221755572331,
+      "step_size": 15.055212985885165,
+      "iterations": 47,
+      "objective": -0.1418369992548906,
+      "mapping_norm": 7.363786227644247e-10,
+      "kkt_residual": 5.700770133731936e-10,
+      "synthetic_return": 0.14638429907699144,
+      "variance": 0.018189199288403332,
+      "positive_weights": 3,
+      "sum_error": 0.0,
+      "minimum_weight": 0.0,
+      "max_objective_increase": 0.0,
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.40419910036872364,
+        0.0,
+        0.5257987384480226,
+        0.0,
+        0.07000216118325386
+      ]
+    },
+    {
+      "gamma": 3.0,
+      "step_factor": 1.0,
+      "lipschitz": 0.3985330533433986,
+      "step_size": 2.509202164314194,
+      "iterations": 90,
+      "objective": -0.12830941784546415,
+      "mapping_norm": 8.732885748030773e-10,
+      "kkt_residual": 7.270255925062585e-10,
+      "synthetic_return": 0.1386108675445974,
+      "variance": 0.006867633132755489,
+      "positive_weights": 6,
+      "sum_error": 0.0,
+      "minimum_weight": 0.0,
+      "max_objective_increase": 2.7755575615628914e-17,
+      "weights": [
+        0.01869985065010399,
+        0.019769947256365328,
+        0.0,
+        0.2028653569870395,
+        0.0,
+        0.3716765874813954,
+        0.16656510455845264,
+        0.22042315306664306
+      ]
+    },
+    {
+      "gamma": 12.0,
+      "step_factor": 1.0,
+      "lipschitz": 1.5941322133735945,
+      "step_size": 0.6273005410785485,
+      "iterations": 164,
+      "objective": -0.10793046872044218,
+      "mapping_norm": 9.195877846316605e-10,
+      "kkt_residual": 6.227908050382425e-10,
+      "synthetic_return": 0.12860079611632683,
+      "variance": 0.0034450545659807765,
+      "positive_weights": 7,
+      "sum_error": 1.1102230246251565e-16,
+      "minimum_weight": 0.0,
+      "max_objective_increase": 2.7755575615628914e-17,
+      "weights": [
+        0.09169457386832716,
+        0.09650441552505448,
+        0.0,
+        0.12453533903849082,
+        0.09169972320290823,
+        0.20601185775517142,
+        0.15009483662885978,
+        0.23945925398118803
+      ]
+    }
+  ],
+  "step_cases": [
+    {
+      "gamma": 3.0,
+      "step_factor": 0.2,
+      "lipschitz": 0.3985330533433986,
+      "step_size": 0.5018404328628389,
+      "iterations": 482,
+      "objective": -0.12830941784546418,
+      "mapping_norm": 9.816801158865369e-10,
+      "kkt_residual": 8.180299354565435e-10,
+      "synthetic_return": 0.13861086751943458,
+      "variance": 0.0068676331159802624,
+      "positive_weights": 6,
+      "sum_error": 0.0,
+      "minimum_weight": 0.0,
+      "max_objective_increase": 5.551115123125783e-17,
+      "weights": [
+        0.018699850478018976,
+        0.019769947969604906,
+        0.0,
+        0.20286535732984384,
+        0.0,
+        0.37167658611470505,
+        0.16656510469203095,
+        0.22042315341579632
+      ]
+    },
+    {
+      "gamma": 3.0,
+      "step_factor": 1.0,
+      "lipschitz": 0.3985330533433986,
+      "step_size": 2.509202164314194,
+      "iterations": 90,
+      "objective": -0.12830941784546415,
+      "mapping_norm": 8.732885748030773e-10,
+      "kkt_residual": 7.270255925062585e-10,
+      "synthetic_return": 0.1386108675445974,
+      "variance": 0.006867633132755489,
+      "positive_weights": 6,
+      "sum_error": 0.0,
+      "minimum_weight": 0.0,
+      "max_objective_increase": 2.7755575615628914e-17,
+      "weights": [
+        0.01869985065010399,
+        0.019769947256365328,
+        0.0,
+        0.2028653569870395,
+        0.0,
+        0.3716765874813954,
+        0.16656510455845264,
+        0.22042315306664306
+      ]
+    }
+  ],
+  "step_weight_history": {
+    "csv": "step_weight_history.csv",
+    "positive_weight_cutoff": 1e-06,
+    "cases": [
+      {
+        "step_factor": 0.2,
+        "row_count": 483,
+        "support_changes": [
+          {
+            "iteration": 0,
+            "positive_assets": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "iteration": 4,
+            "positive_assets": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "iteration": 10,
+            "positive_assets": [
+              1,
+              2,
+              4,
+              6,
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "step_factor": 1.0,
+        "row_count": 91,
+        "support_changes": [
+          {
+            "iteration": 0,
+            "positive_assets": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "iteration": 1,
+            "positive_assets": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "iteration": 2,
+            "positive_assets": [
+              1,
+              2,
+              4,
+              6,
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "self_checks": [
+    {
+      "check": "recreated_covariance",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "recreated_returns",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "covariance_symmetry",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "central_difference_gradient",
+      "value": 9.891476526746601e-12,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "diagonal_lower_eigenvalue_bound",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "baseline_saved_returns",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "baseline_saved_weights",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "projection_manual_vector",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "projection_idempotence",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "projection_manual_distance",
+      "value": 5.551115123125783e-17,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "normalization_manual_distance",
+      "value": 5.551115123125783e-17,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "projection_feasibility",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "normalization_feasibility",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "default budget error",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "default negative weight",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "default mapping norm",
+      "value": 8.732885748030773e-10,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "check": "default kkt residual",
+      "value": 7.270255925062585e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "default objective gap",
+      "value": 2.9781732635569824e-14,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "check": "default weight l2 error",
+      "value": 6.895829820564333e-07,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "check": "risk_1_budget",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "risk_1_nonnegative",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "risk_1_mapping",
+      "value": 7.363786227644247e-10,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "risk_1_kkt",
+      "value": 5.700770133731936e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "risk_1_objective_increase",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "risk_2_budget",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "risk_2_nonnegative",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "risk_2_mapping",
+      "value": 8.732885748030773e-10,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "risk_2_kkt",
+      "value": 7.270255925062585e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "risk_2_objective_increase",
+      "value": 2.7755575615628914e-17,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "risk_3_budget",
+      "value": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "risk_3_nonnegative",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "risk_3_mapping",
+      "value": 9.195877846316605e-10,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "risk_3_kkt",
+      "value": 6.227908050382425e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "risk_3_objective_increase",
+      "value": 2.7755575615628914e-17,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_1_budget",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "step_1_nonnegative",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "step_1_mapping",
+      "value": 9.816801158865369e-10,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "step_1_kkt",
+      "value": 8.180299354565435e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "step_1_objective_increase",
+      "value": 5.551115123125783e-17,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_2_budget",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "step_2_nonnegative",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "step_2_mapping",
+      "value": 8.732885748030773e-10,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "step_2_kkt",
+      "value": 7.270255925062585e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "step_2_objective_increase",
+      "value": 2.7755575615628914e-17,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "nonincreasing_variance",
+      "value": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "same_objective_across_steps",
+      "value": 2.7755575615628914e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "same_weights_across_steps",
+      "value": 1.6320026051644152e-09,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "check": "default_repeated_objective",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_0.2_weight_history_end_weights",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_0.2_weight_history_objectives",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_0.2_weight_history_feasibility",
+      "value": 5.551115123125783e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "step_1_weight_history_end_weights",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_1_weight_history_objectives",
+      "value": 0.0,
+      "tolerance": 1e-14,
+      "passed": true
+    },
+    {
+      "check": "step_1_weight_history_feasibility",
+      "value": 4.440892098500626e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  ],
+  "figures": [
+    "model_inputs.png",
+    "projection_comparison.png",
+    "weights_and_kkt.png",
+    "baseline_checks.png",
+    "risk_comparison.png",
+    "risk_convergence.png",
+    "step_comparison.png",
+    "step_weight_trajectories.png"
+  ]
+}

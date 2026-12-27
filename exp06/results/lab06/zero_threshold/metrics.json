@@ -1,0 +1,37 @@
+{
+  "lambda_threshold": 1.627210705091202,
+  "lambda_used": 3.254421410182404,
+  "boundary": [
+    {
+      "threshold_multiple": 0.99,
+      "lambda": 1.61093859804029,
+      "zero_kkt_residual": 0.016272107050911977
+    },
+    {
+      "threshold_multiple": 1.0,
+      "lambda": 1.627210705091202,
+      "zero_kkt_residual": 0.0
+    },
+    {
+      "threshold_multiple": 2.0,
+      "lambda": 3.254421410182404,
+      "zero_kkt_residual": 0.0
+    }
+  ],
+  "methods": {
+    "ista": {
+      "iterations": 0,
+      "nonzero_coefficients": 0,
+      "mapping_norm": 0.0,
+      "kkt_residual": 0.0,
+      "objective": 4.287387612577267
+    },
+    "fista": {
+      "iterations": 0,
+      "nonzero_coefficients": 0,
+      "mapping_norm": 0.0,
+      "kkt_residual": 0.0,
+      "objective": 4.287387612577267
+    }
+  }
+}
